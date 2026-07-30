@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/VisionStudio.Camera/VisionStudio.Camera.csproj" Id="a7609b25-0cd5-457d-a170-67ca5d138ebf" />
+    <Project Path="src/VisionStudio.Common/VisionStudio.Common.csproj" Id="2b36186b-bd5c-4cab-9f0d-9818a0503d54" />
+    <Project Path="src/VisionStudio.Core/VisionStudio.Core.csproj" Id="4efdbfe8-6aed-42dc-a145-952c38349ff1" />
+    <Project Path="src/VisionStudio.Desktop/VisionStudio.Desktop.csproj" Id="eb009255-a333-482b-99be-2b5a260c2e98" />
+    <Project Path="src/VisionStudio.Infrastructure/VisionStudio.Infrastructure.csproj" Id="d2b840e2-a094-4e06-b876-6f0390508700" />
+    <Project Path="src/VisionStudio.Scripting/VisionStudio.Scripting.csproj" Id="807b1045-328a-427c-b622-f8ff3b8348e6" />
+    <Project Path="src/VisionStudio.ToolKit/VisionStudio.ToolKit.csproj" Id="84e592bc-8e2f-47df-b181-4e9040c55a9f" />
+    <Project Path="src/VisionStudio.UI/VisionStudio.UI.csproj" Id="571cac03-09c2-42ea-939f-aa4123642e6e" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>

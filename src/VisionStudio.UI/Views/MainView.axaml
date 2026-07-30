@@ -1,0 +1,83 @@
+<UserControl 
+    x:Class="VisionStudio.UI.Views.MainView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:u="https://irihi.tech/ursa"
+    xmlns:apc="using:Avalonia.PropertyGrid.Controls"
+    xmlns:vm="using:VisionStudio.UI.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:DataType="vm:MainViewViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+         <!--菜单栏--> 
+        <Menu Grid.Row="0">
+            <MenuItem Header="文件">
+                <MenuItem Header="新建" InputGesture="Ctrl+N" />
+                <MenuItem Header="打开" InputGesture="Ctrl+O" />
+                <Separator />
+                <MenuItem Header="退出" InputGesture="Alt+F4" />
+            </MenuItem>
+            <MenuItem Header="编辑">
+                <MenuItem Header="Second _Menu Item" />
+                <MenuItem Header="Second Menu toggle item" ToggleType="CheckBox" IsChecked="True" />
+                <Separator />
+                <MenuItem GroupName="A" Header="Radio 1 - group" ToggleType="Radio" />
+                <MenuItem GroupName="A" Header="Radio 2 - group" ToggleType="Radio" IsChecked="True" />
+            </MenuItem>
+        </Menu>
+        
+         <!--命令栏--> 
+        <CommandBar Grid.Row="1" 
+                    DefaultLabelPosition="Collapsed" 
+                    OverflowButtonVisibility="Auto" 
+                    IsDynamicOverflowEnabled="True" 
+                    MinHeight="32" MaxHeight="32"
+                    HorizontalAlignment="Left">
+            <CommandBarButton Label="新增" Icon="{DynamicResource SemiIconPlus}" />
+            <CommandBarButton Label="保存" Icon="{DynamicResource SemiIconSave}" />
+            <CommandBarSeparator />
+            <CommandBarToggleButton Label="Bold" Icon="{DynamicResource SemiIconBold}" />
+            <CommandBarToggleButton Label="Italic" Icon="{DynamicResource SemiIconItalic}" />
+        </CommandBar>
+
+         <!--内容区域-->
+        <DockControl Grid.Row="2" InitializeLayout="True" InitializeFactory="True">
+            <DockControl.Factory>
+                <Factory />
+            </DockControl.Factory>
+            
+            <RootDock>
+                <ProportionalDock Orientation="Horizontal">
+                    <!--左侧-->
+                    <ToolDock Proportion="0.2" Alignment="Left" DockingState="Hidden">
+                        <Tool Id="ToolBar" Title="工具栏" CanClose="False" />
+                    </ToolDock>
+
+                    <!--中间区域-->
+                    <DocumentDock>
+                        <Document Id="Doc1" Title="Welcome1" >
+                            <TextBlock>Welcome1</TextBlock>
+                        </Document>
+                        <Document Id="Doc2" Title="Welcome2">
+                            <TextBlock Text="{Binding $parent[UserControl].DataContext.Greeting}" />
+                        </Document>
+                    </DocumentDock>
+
+                    <!--右侧-->
+                    <ToolDock Proportion="0.4" Alignment="Right" DockingState="Hidden">
+                        <Tool Id="PropertyBar" Title="属性栏" CanClose="False">
+                            <apc:PropertyGrid DataContext="{Binding $parent[UserControl].DataContext.Target}" />
+                        </Tool>
+                    </ToolDock>
+                </ProportionalDock>
+            </RootDock>
+        </DockControl>
+        
+         <!--状态栏--> 
+        <Border Grid.Row="3" BorderThickness="1">
+            <TextBlock>Dock = "Bottom"</TextBlock>
+        </Border>
+    </Grid>
+</UserControl>

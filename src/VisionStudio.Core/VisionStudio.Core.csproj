@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Diagnostics" />
+    <PackageReference Include="CommunityToolkit.HighPerformance" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Humanizer.Core" />
+    <PackageReference Include="Humanizer.Core.zh-Hans" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Workflow\Parameters\" />
+    <Folder Include="Workflow\Ports\" />
+  </ItemGroup>
+</Project>

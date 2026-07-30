@@ -1,0 +1,37 @@
+<UserControl 
+    x:Class="VisionStudio.UI.Views.Workflow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:nodify="using:Nodify.Avalonia"
+    xmlns:nodes="using:Nodify.Avalonia.Nodes"
+    xmlns:connections="using:Nodify.Avalonia.Connections"
+    xmlns:vm="using:VisionStudio.UI.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:DataType="vm:WorkflowViewModel">
+
+    <Grid>
+        <nodify:NodifyEditor x:Name="Editor">
+            <nodify:NodifyEditor.Styles>
+                <Style Selector="nodes|NodeInput"></Style>
+                <Style Selector="nodes|NodeOutput"></Style>
+            </nodify:NodifyEditor.Styles>
+
+            <nodify:NodifyEditor.DataTemplates>
+                <DataTemplate>
+                    
+                </DataTemplate>
+
+                <DataTemplate>
+                    
+                </DataTemplate>
+            </nodify:NodifyEditor.DataTemplates>
+
+            <nodify:NodifyEditor.KeyBindings>
+                <KeyBinding Gesture="Delete" />
+                <KeyBinding Gesture="C" />
+            </nodify:NodifyEditor.KeyBindings>
+        </nodify:NodifyEditor>
+    </Grid>
+</UserControl>
