@@ -1,4 +1,4 @@
-<u:UrsaWindow 
+<u:UrsaWindow
     x:Class="VisionStudio.UI.Views.MainWindow"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -9,24 +9,14 @@
     xmlns:vm="using:VisionStudio.UI.ViewModels"
     xmlns:views="using:VisionStudio.UI.Views"
     Icon="/Assets/avalonia-logo.ico"
-    Title="计算机视觉"
-    x:DataType="vm:MainWindowViewModel"
+    Title="{Binding Title}"
+    x:DataType="vm:MainViewViewModel"
     ExtendClientAreaToDecorationsHint="False"
     WindowStartupLocation="CenterScreen"
     IsFullScreenButtonVisible="{OnPlatform {x:True}, macOS={x:False}}"
     IsManagedResizerVisible="{OnPlatform {x:False}, Linux={x:True}}"
-    d:DesignWidth="800" d:DesignHeight="450"
+    d:DesignWidth="1280" d:DesignHeight="800"
     mc:Ignorable="d">
-
-    <u:UrsaWindow.Styles>
-        <!--This style is created to demonstrate Dialog StyleClass feature. This style is applied to dialogs in MainWindow OverlayDialogHost -->
-        <Style Selector="u|StandardDialogControl.Custom">
-            <Style Selector="^ /template/ Button#PART_OKButton">
-                <Setter Property="Content" Value="CUSTOM" />
-                <Setter Property="iri:ClassHelper.Classes" Value="Warning" />
-            </Style>
-        </Style>
-    </u:UrsaWindow.Styles>
 
     <views:MainView />
 </u:UrsaWindow>

@@ -6,8 +6,6 @@
     <File Path="global.json" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/VisionStudio.Camera/VisionStudio.Camera.csproj" Id="a7609b25-0cd5-457d-a170-67ca5d138ebf" />
-    <Project Path="src/VisionStudio.Common/VisionStudio.Common.csproj" Id="2b36186b-bd5c-4cab-9f0d-9818a0503d54" />
     <Project Path="src/VisionStudio.Core/VisionStudio.Core.csproj" Id="4efdbfe8-6aed-42dc-a145-952c38349ff1" />
     <Project Path="src/VisionStudio.Desktop/VisionStudio.Desktop.csproj" Id="eb009255-a333-482b-99be-2b5a260c2e98" />
     <Project Path="src/VisionStudio.Infrastructure/VisionStudio.Infrastructure.csproj" Id="d2b840e2-a094-4e06-b876-6f0390508700" />

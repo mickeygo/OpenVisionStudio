@@ -1,37 +1,160 @@
-<UserControl 
-    x:Class="VisionStudio.UI.Views.Workflow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:nodify="using:Nodify.Avalonia"
-    xmlns:nodes="using:Nodify.Avalonia.Nodes"
-    xmlns:connections="using:Nodify.Avalonia.Connections"
-    xmlns:vm="using:VisionStudio.UI.ViewModels"
-    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-    x:DataType="vm:WorkflowViewModel">
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:nodify="using:Nodify.Avalonia"
+             xmlns:nodes="using:Nodify.Avalonia.Nodes"
+             xmlns:connections="using:Nodify.Avalonia.Connections"
+             xmlns:vm="using:VisionStudio.UI.ViewModels.Workflow"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="VisionStudio.UI.Views.Workflow"
+             x:DataType="vm:WorkflowViewModel"
+             x:CompileBindings="False">
 
-    <Grid>
-        <nodify:NodifyEditor x:Name="Editor">
+    <Grid DragDrop.AllowDrop="True">
+        <nodify:NodifyEditor x:Name="Editor"
+                             ItemsSource="{Binding Nodes}"
+                             Connections="{Binding Connections}"
+                             SelectedItems="{Binding SelectedNodes}"
+                             PendingConnection="{Binding PendingConnection}"
+                             ConnectionStartedCommand="{Binding StartConnectionCommand}"
+                             ConnectionCompletedCommand="{Binding CompleteConnectionCommand}"
+                             DragDrop.AllowDrop="True">
             <nodify:NodifyEditor.Styles>
-                <Style Selector="nodes|NodeInput"></Style>
-                <Style Selector="nodes|NodeOutput"></Style>
+                <Style Selector="nodify|NodifyEditor">
+                    <Setter Property="Background" Value="#FFF5F5F5" />
+                </Style>
             </nodify:NodifyEditor.Styles>
 
+            <!--
+                显式把 ItemContainer.Location 双向绑定到 NodeViewModel.Location，
+                这是 Nodify 渲染节点位置的唯一来源；必须用 Avalonia.Point 类型。
+                Panel.ZIndex 让后添加的节点 Z 序更高，避免 ItemContainer 之间端口被互相遮挡。
+            -->
+            <nodify:NodifyEditor.ItemContainerTheme>
+                <ControlTheme TargetType="nodify:ItemContainer"
+                              BasedOn="{StaticResource {x:Type nodify:ItemContainer}}"
+                              x:DataType="vm:NodeViewModel">
+                    <Setter Property="Location" Value="{Binding Location}" />
+                    <Setter Property="Panel.ZIndex" Value="{Binding ZIndex}" />
+                </ControlTheme>
+            </nodify:NodifyEditor.ItemContainerTheme>
+
+            <!-- 中间连线：从一个端口拖到另一个端口的预览 -->
+            <nodify:NodifyEditor.PendingConnectionTemplate>
+                <DataTemplate>
+                    <connections:PendingConnection
+                        Source="{Binding Source, Mode=OneWayToSource}"
+                        Target="{Binding Target, Mode=OneWayToSource}"
+                        TargetAnchor="{Binding TargetAnchor, Mode=OneWayToSource}"
+                        AllowOnlyConnectors="True"
+                        EnablePreview="True"
+                        EnableSnapping="True" />
+                </DataTemplate>
+            </nodify:NodifyEditor.PendingConnectionTemplate>
+
+            <!-- 已建立的连线：绑定到 PortViewModel.Anchor -->
+            <nodify:NodifyEditor.ConnectionTemplate>
+                <DataTemplate DataType="vm:ConnectionViewModel">
+                    <connections:Connection Source="{Binding Source.Anchor}"
+                                            Target="{Binding Target.Anchor}"
+                                            connections:BaseConnection.IsSelectable="True" />
+                </DataTemplate>
+            </nodify:NodifyEditor.ConnectionTemplate>
+
             <nodify:NodifyEditor.DataTemplates>
-                <DataTemplate>
-                    
+
+                <!-- 节点模板 -->
+                <DataTemplate DataType="{x:Type vm:NodeViewModel}">
+                    <nodes:Node Header="{Binding Title}"
+                                MinWidth="180"
+                                Input="{Binding Inputs}"
+                                Output="{Binding Outputs}">
+                        <nodes:Node.HeaderTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="6" Margin="2">
+                                    <TextBlock Text="▣" Foreground="{DynamicResource SemiColorPrimary}" />
+                                    <TextBlock Text="{Binding}" FontWeight="Bold" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </nodes:Node.HeaderTemplate>
+
+                        <!--
+                            必须用 InputConnectorTemplate / OutputConnectorTemplate，让 Nodify 自己管理 Connector 控件，
+                            并把端口位置通过 Anchor (OneWayToSource) 写回 PortViewModel.Anchor，
+                            连线模板 Connection.Source/Target 才能拿到真实坐标。
+                        -->
+                        <nodes:Node.InputConnectorTemplate>
+                            <DataTemplate DataType="vm:PortViewModel">
+                                <nodes:NodeInput Anchor="{Binding Anchor, Mode=OneWayToSource}" />
+                            </DataTemplate>
+                        </nodes:Node.InputConnectorTemplate>
+                        <nodes:Node.OutputConnectorTemplate>
+                            <DataTemplate DataType="vm:PortViewModel">
+                                <nodes:NodeOutput Anchor="{Binding Anchor, Mode=OneWayToSource}" />
+                            </DataTemplate>
+                        </nodes:Node.OutputConnectorTemplate>
+
+                        <Border Margin="8,4" Padding="8"
+                                Background="{DynamicResource SemiColorBackground2}"
+                                CornerRadius="4">
+                            <TextBlock Text="{Binding Title}" FontSize="11" Opacity="0.75" />
+                        </Border>
+                    </nodes:Node>
                 </DataTemplate>
 
-                <DataTemplate>
-                    
-                </DataTemplate>
             </nodify:NodifyEditor.DataTemplates>
-
-            <nodify:NodifyEditor.KeyBindings>
-                <KeyBinding Gesture="Delete" />
-                <KeyBinding Gesture="C" />
-            </nodify:NodifyEditor.KeyBindings>
         </nodify:NodifyEditor>
+
+        <!-- 拖拽悬停提示：拖动时显示绿色边框 -->
+        <Border x:Name="DropIndicator"
+                IsVisible="False"
+                BorderBrush="#FF00B294"
+                BorderThickness="3"
+                CornerRadius="4"
+                Margin="6"
+                IsHitTestVisible="False" />
+
+        <!-- 空画布提示：仅在无节点时显示 -->
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12"
+                    IsVisible="{Binding !Nodes.Count}">
+            <TextBlock Text="📐"
+                       FontSize="48"
+                       HorizontalAlignment="Center"
+                       Foreground="#FF888888" />
+            <TextBlock Text="空白工作流"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Foreground="#FF333333" />
+            <TextBlock Text="从左侧工具箱拖拽 / 双击模块到此处"
+                       FontSize="12"
+                       HorizontalAlignment="Center"
+                       Foreground="#FF666666" />
+        </StackPanel>
+
+        <!-- 运行中状态条 -->
+        <Border IsVisible="{Binding IsRunning}"
+                Background="#A0000000"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top"
+                Padding="12,6">
+            <TextBlock Text="● 运行中..."
+                       Foreground="{DynamicResource SemiColorWarning}"
+                       FontWeight="Bold" />
+        </Border>
+
+        <!-- 运行结果摘要 -->
+        <Border VerticalAlignment="Bottom"
+                HorizontalAlignment="Right"
+                Margin="0,0,12,12"
+                Padding="10,6"
+                Background="{DynamicResource SemiColorBackground2}"
+                CornerRadius="4"
+                IsVisible="{Binding LastRunSummary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding LastRunSummary}" FontSize="12" />
+        </Border>
     </Grid>
 </UserControl>

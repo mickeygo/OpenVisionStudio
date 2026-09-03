@@ -1,9 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>VisionStudio.ToolKit</RootNamespace>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="OpenCvSharp5" />
     <PackageReference Include="OpenCvSharp5.official.runtime.linux-x64" />
     <PackageReference Include="OpenCvSharp5.runtime.win" />
     <PackageReference Include="ZXing.Net" />
     <PackageReference Include="ZXing.Net.Bindings.SkiaSharp" />
+    <PackageReference Include="System.IO.Ports" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionStudio.Core\VisionStudio.Core.csproj" />
   </ItemGroup>
 </Project>

@@ -1,10 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
@@ -33,10 +32,14 @@
     <PackageReference Include="Semi.Avalonia.ColorPicker" />
     <PackageReference Include="Semi.Avalonia.DataGrid" />
     <PackageReference Include="Semi.Avalonia.Dock" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\VisionStudio.Core\VisionStudio.Core.csproj" />
     <ProjectReference Include="..\VisionStudio.ToolKit\VisionStudio.ToolKit.csproj" />
+    <ProjectReference Include="..\VisionStudio.Scripting\VisionStudio.Scripting.csproj" />
+    <ProjectReference Include="..\VisionStudio.Infrastructure\VisionStudio.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

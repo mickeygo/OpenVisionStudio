@@ -1,4 +1,4 @@
-﻿namespace VisionStudio.Core.Workflow.Collections;
+namespace VisionStudio.Core.Workflow.Collections;
 
 public sealed class VariableCollection<T>
 {
@@ -15,4 +15,9 @@ public sealed class VariableCollection<T>
     }
 
     public IReadOnlyDictionary<string, T> Items => _items;
+
+    public void Clear()
+    {
+        _items.Clear();
+    }
 }

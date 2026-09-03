@@ -1,4 +1,4 @@
-﻿namespace VisionStudio.Core.Workflow.Collections;
+namespace VisionStudio.Core.Workflow.Collections;
 
 public sealed class ConnectionCollection<T>
 {
@@ -14,5 +14,10 @@ public sealed class ConnectionCollection<T>
     public bool Remove(T item)
     {
         return _items.Remove(item);
+    }
+
+    public void Clear()
+    {
+        _items.Clear();
     }
 }

@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\VisionStudio.Infrastructure\VisionStudio.Infrastructure.csproj" />
     <ProjectReference Include="..\VisionStudio.UI\VisionStudio.UI.csproj" />
   </ItemGroup>
 

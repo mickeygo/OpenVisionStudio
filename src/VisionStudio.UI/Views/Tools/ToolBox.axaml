@@ -2,7 +2,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="VisionStudio.UI.Views.ToolBox">
-  Welcome to Avalonia!
+             mc:Ignorable="d" d:DesignWidth="240" d:DesignHeight="600"
+             x:Class="VisionStudio.UI.Views.ToolBox"
+             x:CompileBindings="False">
+    <Border BorderBrush="#FF0078D4" BorderThickness="1">
+        <Grid x:Name="RootGrid" RowDefinitions="Auto,Auto,*,Auto" Background="White">
+            <!-- 蓝色顶栏 -->
+            <Border Grid.Row="0" Padding="8,6" Background="#FF0078D4">
+                <TextBlock Text="🔧 工具箱" FontSize="14" FontWeight="Bold" Foreground="White" />
+            </Border>
+            <!-- 状态行 -->
+            <TextBlock Grid.Row="1" x:Name="StatusText"
+                       Margin="8,4" Opacity="0.8" FontSize="11"
+                       Foreground="#FF333333"
+                       Text="加载中..." />
+            <!-- 工具列表 -->
+            <ScrollViewer Grid.Row="2" x:Name="ListScroll" Background="Transparent">
+                <StackPanel x:Name="ListPanel" Spacing="4" Margin="4" />
+            </ScrollViewer>
+            <!-- 调试信息 -->
+            <TextBlock Grid.Row="3" x:Name="FooterText"
+                       Margin="8,2" FontSize="10"
+                       Foreground="#FF888888"
+                       Padding="0,4" />
+        </Grid>
+    </Border>
 </UserControl>

@@ -1,4 +1,4 @@
-﻿namespace VisionStudio.Core.Workflow.Definitions.Nodes;
+namespace VisionStudio.Core.Workflow.Definitions.Nodes;
 
 public sealed record NodeDefinition
 (
@@ -17,4 +17,10 @@ public sealed record NodeDefinition
     IReadOnlyList<PortDefinition> Outputs,
 
     IReadOnlyList<ParameterDefinition> Parameters
-);
+)
+{
+    /// <summary>
+    /// 节点说明。供工具箱悬浮提示使用。
+    /// </summary>
+    public string? Description { get; init; }
+}

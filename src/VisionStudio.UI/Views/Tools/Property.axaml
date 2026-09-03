@@ -2,7 +2,63 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="VisionStudio.UI.Views.Property">
-  Welcome to Avalonia!
+             xmlns:apc="using:Avalonia.PropertyGrid.Controls"
+             xmlns:vm="using:VisionStudio.UI.ViewModels.Workflow"
+             mc:Ignorable="d" d:DesignWidth="280" d:DesignHeight="800"
+             x:Class="VisionStudio.UI.Views.Property"
+             x:DataType="vm:WorkflowViewModel"
+             x:CompileBindings="False">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Padding="8" Background="{DynamicResource SemiColorBackground2}">
+            <StackPanel>
+                <TextBlock Text="属性" FontWeight="Bold" FontSize="14" />
+                <TextBlock Text="{Binding SelectedNode.Title, FallbackValue='未选中任何节点'}"
+                           FontSize="12"
+                           Opacity="0.7" />
+                <TextBlock Text="{Binding SelectedNode.Model.Definition.Id, FallbackValue=''}"
+                           FontSize="10"
+                           Opacity="0.5"
+                           FontFamily="Consolas,Monaco,monospace" />
+            </StackPanel>
+        </Border>
+
+        <!-- 底部：源图像 / 结果图像 预览（运行后才会有图） -->
+        <Border DockPanel.Dock="Bottom" Padding="6"
+                IsVisible="{Binding SelectedNode, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Grid ColumnDefinitions="*,*" Height="140">
+                <!-- 源图像：节点第一个 Image 类型输入 -->
+                <StackPanel Grid.Column="0" Margin="2" Spacing="2">
+                    <TextBlock Text="源图像" FontSize="11" FontWeight="SemiBold" Opacity="0.8" />
+                    <Border BorderBrush="#FFCCCCCC" BorderThickness="1" Background="#FF202020"
+                            Height="110">
+                        <Image Source="{Binding SelectedNodeSourceImage}"
+                               Stretch="Uniform"
+                               Margin="2" />
+                    </Border>
+                </StackPanel>
+                <!-- 结果图像：节点第一个 Image 类型输出 -->
+                <StackPanel Grid.Column="1" Margin="2" Spacing="2">
+                    <TextBlock Text="结果图像" FontSize="11" FontWeight="SemiBold" Opacity="0.8" />
+                    <Border BorderBrush="#FFCCCCCC" BorderThickness="1" Background="#FF202020"
+                            Height="110">
+                        <Image Source="{Binding SelectedNodeResultImage}"
+                               Stretch="Uniform"
+                               Margin="2" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--
+            bodong.Avalonia.PropertyGrid：通过 ICustomTypeDescriptor 自动枚举 NodeModel.Parameters，
+            并按 ParameterType 自动选择编辑器（数值框 / 勾选框 / 文本框 / 下拉框 / 文件选择）。
+            IsAutoNameWidth=False + NameWidth=120：固定名称列宽度，避免值列被挤没看不到编辑器。
+            IsTitleVisible=False：隐藏 PropertyGrid 自带的"属性"标题（顶部已自定义显示节点名）。
+        -->
+        <apc:PropertyGrid DataContext="{Binding SelectedNode.PropertiesAdapter}"
+                           IsAutoNameWidth="False"
+                           NameWidth="120"
+                           IsTitleVisible="False"
+                           IsVisible="{Binding SelectedNode, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </DockPanel>
 </UserControl>
